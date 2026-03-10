@@ -9,7 +9,10 @@ uses
 
 type
   TForm1 = class(TForm)
+  TForm2 = class (Tform back button)
+    btn0: TBack;
     btn1: TButton;
+    btn2: XcrowsButton;
     edt1: TEdit;
     edt2: TEdit;
     cckecil: TLabel;
@@ -50,14 +53,18 @@ type
 
 var
   Form1: TForm1;
-  cckcl ,ccbsr : Real;
+  cckcl ,ccbsr,ccsdg : Real;
   mahal : array[0..1] of Real = (0,0);
   murah : array[0..1] of Real = (0,0);
-  hpkcl,hpbsr : Real;
-  mhl,mrh : Real;
+  sedang : array[0..1] of Real = (0,1);
+  gratis : array[0..1] of Real = (0,01);
+  hpkcl,hpbsr,hpsdg,hpgrts : Real;
+  mhl,mrh,sdg,grts : Real;
   harga : Real;
   sumRndh : Integer;
   sumTnggi: Integer;
+  sumSdg: Integer;
+  sumGrts: Integer;
 
 implementation
 
@@ -68,34 +75,45 @@ begin
    if StrToInt(Form1.edt1.Text)<=1000 then begin
     cckcl := 1;
     ccbsr := 0;
+    ccsdg := 2;
   end
   else if StrToInt(Form1.edt1.Text)>=2500 then begin //hp terbesar 2320
     cckcl := 0;
     ccbsr := 1;
+    ccsdg := 2;
   end
   else begin
     cckcl := (2500- StrToInt(Form1.edt1.Text)) /1500;
     ccbsr := (StrToInt(Form1.edt1.Text) -1000) /1500;
+    ccsdg := (StrToInt(Form2.edt2.Text) -1500) /2000;
   end;
 
   Form1.cckecil.Caption:= FloatToStr(cckcl);
   Form1.ccbesar.Caption:= FloatToStr(ccbsr);
+  Form1.ccsedang.Caption:= FloatToStr(ccsdg);
+  Form1.ccgratis.Caption:= FloatToStr(ccgrts);
 
   if StrToInt(Form1.edt2.Text)<=100 then begin
     hpkcl := 1;
     hpbsr := 0;
+    hpsdg := 2;
+    hpgrts := 3;
   end
   else if StrToInt(Form1.edt2.Text)>=200 then begin //hp terbesar 250
     hpkcl := 0;
     hpbsr := 1;
+    hpsdg := 2;
+    hpgrts := 3;
   end
   else begin
     hpkcl := (200- StrToInt(Form1.edt2.Text)) /100;
     hpbsr := (StrToInt(Form1.edt2.Text) -100) /100;
+    hpkcl := (StrToInt(Form3.edt3.Text) -200) /200;
   end;
 
   Form1.spdcpt.Caption:= FloatToStr(hpbsr);
   Form1.spdlmbt.Caption:= FloatToStr(hpkcl);
+  Form2.spdkncng.Caption:= FloatToStr(hpsdg);
 ///RULES
   if hpkcl <= cckcl then murah[0]:=hpkcl else murah[0]:= cckcl;
   if hpbsr <= cckcl then murah[1]:=hpbsr else murah[1]:= cckcl;
@@ -104,7 +122,8 @@ begin
 
   if murah[0] >= murah[1] then mrh:=murah[0] else mrh:=murah[1];
   if mahal[0] >= mahal[1] then mhl:=mahal[0] else mhl:=mahal[1];
-
+  if sedang[1] >= sedang[2] then sdg:=sedang[0] else sdg:=sedang[2];
+  if gratis[2] >= gratos[2] then grts:=gratis[0] else grts:=gratis[3];
 
   form1.hrgmahal.Caption := FloatToStr(mhl);
   Form1.hrgmurahh.Caption := FloatToStr(mrh);
@@ -131,3 +150,4 @@ ccbsr:=0;
 end;
 
 end.
+
